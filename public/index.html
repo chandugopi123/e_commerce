@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Premium E-Commerce Experience</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Premium Glassmorphic Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo" id="nav-logo">
+        <span class="logo-dot"></span> AURA
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="nav-shop">Shop</a>
+        <a href="#" class="nav-link customer-only" id="nav-orders" style="display: none;">My Orders</a>
+        <a href="#" class="nav-link admin-only" id="nav-admin" style="display: none;">Admin Panel</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button id="cart-trigger" class="icon-btn cart-btn customer-only">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <!-- User Profile Dropdown Trigger -->
+        <div class="user-menu-container">
+          <button id="user-menu-trigger" class="btn btn-secondary btn-user-profile">
+            <svg class="user-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="user-display-name">Sign In</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown-menu">
+            <div class="user-dropdown-header">
+              <p class="user-name-text" id="dropdown-user-name">Guest User</p>
+              <p class="user-email-text" id="dropdown-user-email">Please sign in to shop</p>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <a href="#" id="dropdown-link-orders" class="customer-only" style="display: none;">My Orders</a>
+            <a href="#" id="dropdown-link-admin" class="admin-only" style="display: none;">Admin Panel</a>
+            <a href="#" id="dropdown-link-logout" style="display: none;">Log Out</a>
+            <a href="#" id="dropdown-link-login">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner -->
+  <div id="notification-container" class="notification-container"></div>
+
+  <!-- MAIN APP WRAPPER -->
+  <main class="app-main">
+
+    <!-- 1. SHOP CATALOG VIEW -->
+    <section id="view-shop" class="app-view active">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-content">
+          <span class="badge-new">NEW ARRAIVALS</span>
+          <h1>AURA Smart Living</h1>
+          <p>Discover high-end electronics, designer apparel, and smart home aesthetics curated for modern life.</p>
+          <button class="btn btn-primary" id="hero-shop-now">Explore Catalog</button>
+        </div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <!-- Controls Panel (Search, Filter, Sort) -->
+      <div class="controls-panel">
+        <div class="search-box">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Search our premium collection...">
+          <button id="search-clear-btn" class="search-clear-btn">&times;</button>
+        </div>
+        
+        <div class="filters-group">
+          <div class="category-filters" id="category-filters-container">
+            <button class="filter-btn active" data-category="All">All Items</button>
+            <button class="filter-btn" data-category="Physical Goods">Physical Goods</button>
+            <button class="filter-btn" data-category="Digital Products">Digital Products</button>
+            <button class="filter-btn" data-category="Services">Services</button>
+          </div>
+          
+          <div class="sort-select-wrapper">
+            <label for="sort-select">Sort By:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Alphabetical: A-Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-container">
+        <div class="products-grid" id="products-grid-container">
+          <!-- Skeleton Loading / Products populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CART VIEW -->
+    <section id="view-cart" class="app-view">
+      <div class="view-header">
+        <h1>Your Shopping Cart</h1>
+        <button class="btn btn-text" id="cart-back-to-shop">&larr; Back to Shop</button>
+      </div>
+
+      <div class="cart-layout">
+        <!-- Cart Items List -->
+        <div class="cart-items-column">
+          <div class="card glass-card" id="cart-items-card">
+            <div id="cart-items-list-container">
+              <!-- Cart items populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary & Checkout -->
+        <div class="cart-summary-column">
+          <div class="card glass-card summary-card">
+            <h3>Order Summary</h3>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">₹0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span class="text-success">FREE</span>
+              </div>
+              <div class="summary-row">
+                <span>Estimated Tax</span>
+                <span>₹0.00</span>
+              </div>
+              <div class="divider"></div>
+              <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="summary-total">₹0.00</span>
+              </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="checkout-form-container" id="checkout-form-section" style="display: none;">
+              <h4 class="checkout-header">Shipping & Payment</h4>
+              <form id="checkout-form" class="checkout-form">
+                <div class="form-group">
+                  <label for="checkout-name">Recipient Full Name</label>
+                  <input type="text" id="checkout-name" required placeholder="e.g. John Doe">
+                </div>
+                <div class="form-group">
+                  <label for="checkout-phone">Contact Number</label>
+                  <input type="tel" id="checkout-phone" required placeholder="e.g. +1 555 123 4567">
+                </div>
+                <div class="form-group">
+                  <label for="checkout-address">Shipping Address</label>
+                  <textarea id="checkout-address" required placeholder="Street address, apartment, city, state, zip code"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="checkout-payment">Payment Method</label>
+                  <select id="checkout-payment" class="form-select">
+                    <option value="UPI">UPI (PhonePe, GPay, Paytm, BHIM)</option>
+                    <option value="Credit Card">Credit Card (Mock Pay)</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                  </select>
+                </div>
+                <!-- UPI Providers (displayed dynamically) -->
+                <div class="form-group" id="upi-apps-container" style="display: block;">
+                  <label>Select UPI App</label>
+                  <div class="upi-apps-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px;">
+                    <label class="upi-app-option active" style="cursor: pointer; border: 1px solid var(--primary); padding: 8px; border-radius: var(--radius-md); text-align: center; font-size: 11px; display: block; background: rgba(99, 102, 241, 0.1);">
+                      <input type="radio" name="upi-provider" value="PhonePe" checked style="width:auto; margin-bottom: 4px; display:none;">
+                      <div class="font-medium">PhonePe</div>
+                    </label>
+                    <label class="upi-app-option" style="cursor: pointer; border: 1px solid var(--border-glass); padding: 8px; border-radius: var(--radius-md); text-align: center; font-size: 11px; display: block;">
+                      <input type="radio" name="upi-provider" value="Google Pay" style="width:auto; margin-bottom: 4px; display:none;">
+                      <div class="font-medium">GPay</div>
+                    </label>
+                    <label class="upi-app-option" style="cursor: pointer; border: 1px solid var(--border-glass); padding: 8px; border-radius: var(--radius-md); text-align: center; font-size: 11px; display: block;">
+                      <input type="radio" name="upi-provider" value="Paytm" style="width:auto; margin-bottom: 4px; display:none;">
+                      <div class="font-medium">Paytm</div>
+                    </label>
+                    <label class="upi-app-option" style="cursor: pointer; border: 1px solid var(--border-glass); padding: 8px; border-radius: var(--radius-md); text-align: center; font-size: 11px; display: block;">
+                      <input type="radio" name="upi-provider" value="BHIM UPI" style="width:auto; margin-bottom: 4px; display:none;">
+                      <div class="font-medium">BHIM</div>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="btn-place-order">Place Order</button>
+              </form>
+            </div>
+
+            <div id="checkout-trigger-actions">
+              <button class="btn btn-primary btn-block" id="btn-proceed-checkout">Proceed to Checkout</button>
+              <button class="btn btn-secondary btn-block" id="btn-cart-continue-shopping">Continue Shopping</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ORDERS VIEW (Customer Track) -->
+    <section id="view-orders" class="app-view">
+      <div class="view-header">
+        <h1>Your Orders</h1>
+        <p>Monitor status and track your shipments</p>
+      </div>
+
+      <div class="orders-list-wrapper" id="orders-list-container">
+        <!-- User orders listing via JS -->
+      </div>
+    </section>
+
+    <!-- 4. ADMIN DASHBOARD VIEW -->
+    <section id="view-admin" class="app-view">
+      <div class="view-header admin-header-layout">
+        <div>
+          <h1>Admin Control Panel</h1>
+          <p>Store analytics, stock management, and customer orders</p>
+        </div>
+        <button class="btn btn-primary" id="btn-admin-add-product">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-right:8px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Product
+        </button>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-icon rev-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Total Revenue</p>
+            <h2 class="stat-value" id="admin-stat-revenue">₹0.00</h2>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon orders-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Orders Logged</p>
+            <h2 class="stat-value" id="admin-stat-orders">0</h2>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon products-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Active Products</p>
+            <h2 class="stat-value" id="admin-stat-products">0</h2>
+          </div>
+        </div>
+        <div class="stat-card glass-card warning-stat" id="admin-stat-low-stock-card">
+          <div class="stat-icon stock-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Low Stock Alerts</p>
+            <h2 class="stat-value text-warning" id="admin-stat-low-stock">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Management Tabs -->
+      <div class="admin-tabs-nav">
+        <button class="admin-tab-btn active" data-tab="admin-tab-products">Manage Products</button>
+        <button class="admin-tab-btn" data-tab="admin-tab-orders">Manage Orders</button>
+      </div>
+
+      <!-- Tab Content: Products -->
+      <div id="admin-tab-products" class="admin-tab-content active">
+        <div class="card glass-card">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Products loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Orders -->
+      <div id="admin-tab-orders" class="admin-tab-content">
+        <div class="card glass-card">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Details</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Update Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Orders loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DEDICATED ADMIN LOGIN VIEW -->
+    <section id="view-admin-login" class="app-view">
+      <div class="admin-login-wrapper">
+        <div class="card glass-card admin-login-card">
+          <div class="admin-login-header">
+            <div class="admin-lock-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h2>AURA Staff Access</h2>
+            <p>Enter the 4-digit Master Passkey to unlock the Admin Control Panel.</p>
+          </div>
+
+          <div class="admin-pin-display-section">
+            <div class="admin-pin-dots-container">
+              <div class="admin-pin-dot"></div>
+              <div class="admin-pin-dot"></div>
+              <div class="admin-pin-dot"></div>
+              <div class="admin-pin-dot"></div>
+            </div>
+            <p class="admin-login-error-msg" id="admin-login-error" style="display: none;"></p>
+          </div>
+
+          <div class="admin-keyboard-grid">
+            <button class="admin-pin-key" data-val="1">1</button>
+            <button class="admin-pin-key" data-val="2">2</button>
+            <button class="admin-pin-key" data-val="3">3</button>
+            <button class="admin-pin-key" data-val="4">4</button>
+            <button class="admin-pin-key" data-val="5">5</button>
+            <button class="admin-pin-key" data-val="6">6</button>
+            <button class="admin-pin-key" data-val="7">7</button>
+            <button class="admin-pin-key" data-val="8">8</button>
+            <button class="admin-pin-key" data-val="9">9</button>
+            <button class="admin-pin-key btn-key-action text-danger" data-val="CANCEL">CANCEL</button>
+            <button class="admin-pin-key" data-val="0">0</button>
+            <button class="admin-pin-key btn-key-action text-warning" data-val="CLEAR">CLEAR</button>
+          </div>
+
+          <div class="admin-login-footer">
+            <p>Reviewer Tip: Master Passkey is <code>8899</code></p>
+            <a href="#" class="admin-back-store-link" id="admin-login-back-to-shop">&larr; Return to Storefront</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATION MODAL -->
+  <div class="modal-backdrop" id="auth-modal" style="display: none;">
+    <div class="modal-container auth-modal-container">
+      <button class="modal-close-btn" id="auth-modal-close">&times;</button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="auth-tab-login-btn">Sign In</button>
+        <button class="auth-tab-btn" id="auth-tab-register-btn">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="auth-form-login-pane" class="auth-pane active">
+        <form id="login-form">
+          <p class="auth-subtitle">Welcome back. Login to access your cart and track orders.</p>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="e.g. user@shop.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          <div class="auth-dev-tip">
+            <p><strong>Dev Credentials:</strong></p>
+            <p>Admin: <code>admin@shop.com</code> / <code>admin123</code></p>
+            <p>User: <code>user@shop.com</code> / <code>user123</code></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Register Form -->
+      <div id="auth-form-register-pane" class="auth-pane">
+        <form id="register-form">
+          <p class="auth-subtitle">Join us to experience the collection.</p>
+          <div class="form-group">
+            <label for="register-name">Full Name</label>
+            <input type="text" id="register-name" required placeholder="e.g. Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <input type="email" id="register-email" required placeholder="e.g. jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" required placeholder="At least 6 characters">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Admin PIN form removed from user modal - now a dedicated page view at /admin -->
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="product-detail-modal" style="display: none;">
+    <div class="modal-container product-modal-container">
+      <button class="modal-close-btn" id="product-modal-close">&times;</button>
+      <div class="product-detail-layout" id="product-detail-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT CREATE/EDIT MODAL (Admin Only) -->
+  <div class="modal-backdrop" id="product-form-modal" style="display: none;">
+    <div class="modal-container admin-product-modal">
+      <button class="modal-close-btn" id="product-form-modal-close">&times;</button>
+      <h2 id="product-form-title">Add Premium Product</h2>
+      
+      <form id="admin-product-form">
+        <input type="hidden" id="form-product-id">
+        <div class="form-group">
+          <label for="form-product-name">Product Name</label>
+          <input type="text" id="form-product-name" required placeholder="e.g. Spectra Smart Watch">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group col">
+            <label for="form-product-category">Category</label>
+            <select id="form-product-category" class="form-select" required>
+              <option value="Physical Goods">Physical Goods</option>
+              <option value="Digital Products">Digital Products</option>
+              <option value="Services">Services</option>
+            </select>
+          </div>
+          <div class="form-group col">
+            <label for="form-product-price">Price (₹)</label>
+            <input type="number" id="form-product-price" step="0.01" min="0" required placeholder="1999">
+          </div>
+          <div class="form-group col">
+            <label for="form-product-stock">Stock Qty</label>
+            <input type="number" id="form-product-stock" min="0" required placeholder="10">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-product-image">Image URL</label>
+          <input type="url" id="form-product-image" placeholder="https://images.unsplash.com/...">
+          <small class="form-help">Leave empty to use a standard category placeholder image.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="form-product-desc">Full Description</label>
+          <textarea id="form-product-desc" rows="4" required placeholder="Detailed specifications, features, and comfort details..."></textarea>
+        </div>
+
+        <div class="form-actions-row">
+          <button type="button" class="btn btn-secondary" id="btn-product-form-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-product-form-submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer" style="display: none;">
+    <div class="drawer-container">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="drawer-close-btn" id="cart-drawer-close">&times;</button>
+      </div>
+
+      <div class="drawer-content">
+        <div id="drawer-items-container" class="drawer-items-list">
+          <!-- Cart items populated via JS -->
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-row font-medium">
+          <span>Subtotal:</span>
+          <span id="drawer-subtotal">₹0.00</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="btn-drawer-checkout">Checkout Now</button>
+        <button class="btn btn-secondary btn-block" id="btn-drawer-close-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI SECURE PIN MODAL -->
+  <div class="modal-backdrop" id="upi-pin-modal" style="display: none; z-index: 3000;">
+    <div class="modal-container upi-modal-container" style="max-width: 380px; background-color: #111119; color: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);">
+      
+      <!-- UPI NPCI header banner -->
+      <div class="upi-npci-header" style="background-color: #0d0d14; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="font-size: 11px; letter-spacing: 1.5px; font-weight: 800; color: #a5a5b5;">UPI SECURE SYSTEM</div>
+        <div style="font-weight: 700; color: #4ade80; font-size: 14px;">NPCI</div>
+      </div>
+
+      <!-- Merchant details -->
+      <div class="upi-merchant-details" style="padding: 24px 20px; text-align: center; background-color: #141420;">
+        <div style="font-size: 13px; color: #88889d; margin-bottom: 4px;">Paying Merchant</div>
+        <h3 style="font-size: 18px; font-weight: 600; color: #f3f4f6;">AURA ONLINE STORE</h3>
+        <div style="font-size: 28px; font-weight: 800; color: #ffffff; margin-top: 12px;" id="upi-modal-amount">₹0.00</div>
+      </div>
+
+      <!-- PIN Input boxes -->
+      <div class="upi-pin-entry-section" style="padding: 24px 20px; text-align: center;">
+        <div style="font-size: 13px; color: #a5a5b5; margin-bottom: 16px;">ENTER 6-DIGIT UPI PIN</div>
+        
+        <div class="upi-pin-dots-container" style="display: flex; justify-content: center; gap: 14px; margin-bottom: 24px;">
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+          <div class="upi-pin-dot" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #55556b; background: transparent; transition: all 0.1s;"></div>
+        </div>
+        
+        <!-- Processing Overlay State (shows during mock authentication) -->
+        <div id="upi-processing-state" style="display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px;">
+          <div class="upi-spinner" style="width: 32px; height: 32px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #6366f1; border-radius: 50%; animation: spin 1s infinite linear;"></div>
+          <p style="margin-top: 14px; font-size: 13px; color: #a5a5b5;" id="upi-processing-text">Authorizing with bank...</p>
+        </div>
+      </div>
+
+      <!-- PIN secure keyboard pad -->
+      <div class="upi-keyboard-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); background-color: #0c0c12; border-top: 1px solid rgba(255,255,255,0.05); user-select: none;">
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="1">1</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="2">2</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="3">3</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="4">4</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="5">5</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.02);" data-val="6">6</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02);" data-val="7">7</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02);" data-val="8">8</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer;" data-val="9">9</div>
+        <div class="upi-key text-danger" style="padding: 20px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; color: #ef4444; border-right: 1px solid rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center;" data-val="CANCEL">CANCEL</div>
+        <div class="upi-key" style="padding: 20px; text-align: center; font-size: 20px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,0.02);" data-val="0">0</div>
+        <div class="upi-key text-success" style="padding: 20px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; color: #10b981; display: flex; align-items: center; justify-content: center;" data-val="SUBMIT">SUBMIT</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .upi-key:active {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+
+  <!-- JavaScript Modules -->
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
